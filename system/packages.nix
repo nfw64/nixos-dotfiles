@@ -1,11 +1,14 @@
 {pkgs, ...}: {
   environment.systemPackages = with pkgs; [
     asusctl
+    virt-manager
+    virtio-win
 
     # Auth agent
     gnome-keyring
 
     # Utilities
+    lsof
     libnotify
     ntfs3g
     pavucontrol

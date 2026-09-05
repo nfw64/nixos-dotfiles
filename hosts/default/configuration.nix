@@ -3,7 +3,6 @@
   pkgs,
   inputs,
   self,
-  lib,
   ...
 }: {
   imports = [
@@ -13,6 +12,7 @@
     ../../system/environment.nix
     ../../system/packages.nix
     ../../system/setnix.nix
+    ../../system/programs/qemu.nix
   ];
 
   swapDevices = [
@@ -92,10 +92,13 @@
     };
     initrd = {
       systemd.enable = true;
-      kernelModules = ["amdgpu"];
+      kernelModules = ["amdgpu" "kvm-amd" "vfio" "vfio_iommu_type1" "vfio_pci"];
     };
     kernelParams = [
       "quiet"
+      "amd_iommu=on"
+      "iommu=pt"
+      "kvm.ignore_msrs=1"
       "splash"
       "acpi_backlight=native"
       "nvidia-drm.modeset=1"
@@ -199,6 +202,8 @@
     extraGroups = [
       "networkmanager"
       "video"
+      "libvirtd"
+      "kvm"
       "wheel"
       "disk"
       "input"
@@ -208,6 +213,16 @@
 
   services = {
     envfs.enable = true;
+    transmission = {
+      enable = true;
+      openFirewall = true;
+      openRPCPort = true;
+      settings = {
+        download-dir = "/home/myriad/Downloads";
+        rpc-bind-address = "0.0.0.0";
+        rpc-whitelist = "127.0.0.1";
+      };
+    };
     keyd = {
       enable = true;
       keyboards = {
