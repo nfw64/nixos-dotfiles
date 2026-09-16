@@ -9,7 +9,7 @@
 -- Launch apps on workspace
 hl.window_rule({
 	match = {
-		class = "firefox-beta",
+		class = "firefox",
 	},
 	workspace = "3",
 })
@@ -22,7 +22,7 @@ hl.window_rule({
 })
 
 hl.window_rule({
-	match = { content = "game", fullscreen = true },
+	match = { fullscreen_state_client = 3 },
 	confine_pointer = true,
 })
 

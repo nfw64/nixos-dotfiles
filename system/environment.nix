@@ -5,6 +5,7 @@ _: {
     WLR_NO_HARDWARE_CURSORS = "1";
 
     __EGL_VENDOR_LIBRARY_FILENAMES = "/run/opengl-driver/share/glvnd/egl_vendor.d/50_mesa.json";
+    GSK_RENDERER = "ngl";
     AQ_DRM_DEVICES = "/dev/dri/card1";
 
     ELECTRON_OZONE_PLATFORM_HINT = "auto";

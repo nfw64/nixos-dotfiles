@@ -40,7 +40,7 @@ hl.config({
 	},
 
 	scrolling = {
-		explicit_column_widths = "0.5, 0.6, 0.9, 1.0",
+		explicit_column_widths = "0.5, 1.0",
 		column_width = 0.6,
 
 		-- when a window is focused, require that at least
@@ -54,7 +54,7 @@ hl.config({
 		focus_fit_method = 1,
 
 		-- When enabled, causes hl.dsp.layoutmsg("swapcol l/r") to wrap around at the beginning and end.
-		wrap_swapcol = false,
+		wrap_swapcol = true,
 	},
 
 	group = {
@@ -103,7 +103,7 @@ hl.config({
 	input = {
 		follow_mouse = 2,
 		sensitivity = -0.2,
-		numlock_by_default = true,
+		numlock_by_default = false,
 
 		float_switch_override_focus = 2,
 		repeat_rate = 50,

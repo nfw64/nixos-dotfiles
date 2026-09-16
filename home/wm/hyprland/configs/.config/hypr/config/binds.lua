@@ -10,7 +10,7 @@ local scripts = "~/.local/bin/"
 
 local terminal = "kitty"
 local file_manager = "thunar"
-local browser = "firefox-beta"
+local browser = "firefox"
 
 -- Amount of workspaces used, no more than 10
 local workspaces = 4
@@ -56,6 +56,8 @@ hl.bind("SUPER + SHIFT + tab", run_script("cycle_layout --prev"))
 
 -- Reload hyprland config, I have misc.disable_autoreload = true
 hl.bind("SUPER + CTRL + R", run("hyprctl reload"))
+
+hl.bind("SUPER + CTRL + G", run("killall hypr-stay || hypr-stay"))
 
 -- Window actions
 hl.bind("SUPER + Q", hl.dsp.window.close()) -- Close window
@@ -138,7 +140,7 @@ hl.bind("SUPER + R", run("qs ipc call launcher toggle")) -- Restart waybar TODO
 hl.bind("SUPER + Y", run("qs ipc call wallpaper toggle")) -- Restart waybar TODO
 hl.bind("SUPER + ESCAPE", run("qs ipc call logout toggle")) -- Restart waybar TODO
 hl.bind("ALT + ESCAPE", run("qs ipc call popups close")) -- Restart waybar TODO
-hl.bind("SUPER + CTRL + N", run("qs ipc call notifications dismiss_all")) -- Restart waybar TODO
+hl.bind("SUPER + CTRL + Z", run("qs ipc call notifications dismiss_all")) -- Restart waybar TODO
 
 -- Misc bindings
 hl.bind("SUPER + SHIFT + SPACE", run("qs kill & qs -d"))

@@ -1,8 +1,6 @@
 {pkgs, ...}: {
   environment.systemPackages = with pkgs; [
     asusctl
-    virt-manager
-    virtio-win
 
     # Auth agent
     gnome-keyring
